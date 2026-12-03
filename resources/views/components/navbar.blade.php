@@ -3,14 +3,37 @@
     <a href="{{ url('/') }}" class="brand">Training Institute</a>
 
     <div>
-        <a href="{{ route('students.index') }}"
-           class="{{ request()->routeIs('students.*') ? 'active' : '' }}">
-            Students
-        </a>
+        @auth
+            <a href="{{ route('students.index') }}"
+               class="{{ request()->routeIs('students.*') ? 'active' : '' }}">
+                Students
+            </a>
 
-        <a href="{{ route('courses.index') }}"
-           class="{{ request()->routeIs('courses.*') ? 'active' : '' }}">
-            Courses
-        </a>
+            <a href="{{ route('courses.index') }}"
+               class="{{ request()->routeIs('courses.*') ? 'active' : '' }}">
+                Courses
+            </a>
+
+            <form action="{{ route('logout') }}" method="POST"
+                  style="display: inline;">
+                @csrf
+
+                <button type="submit" class="btn">
+                    Logout
+                </button>
+            </form>
+        @endauth
+
+        @guest
+            <a href="{{ route('login') }}"
+               class="{{ request()->routeIs('login') ? 'active' : '' }}">
+                Login
+            </a>
+
+            <a href="{{ route('register') }}"
+               class="{{ request()->routeIs('register') ? 'active' : '' }}">
+                Register
+            </a>
+        @endguest
     </div>
 </nav>
