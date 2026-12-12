@@ -27,7 +27,16 @@ Route::middleware('guest')->group(function () {
 // Protected Routes
 
 Route::middleware('auth')->group(function () {
+
+    // Student Search and Pagination Route
+    Route::get('students/data', [StudentController::class, 'data'])
+        ->name('students.data');
+
     Route::resource('students', StudentController::class);
+
+    // Course Search Route
+    Route::get('courses/search', [CourseController::class, 'search'])
+        ->name('courses.search');
 
     Route::resource('courses', CourseController::class);
 
