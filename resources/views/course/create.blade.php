@@ -1,49 +1,55 @@
 
 <x-layout title="Create Course">
 
-    <h1>Create Course</h1>
+    <section class="mx-auto w-full max-w-2xl rounded-lg border border-gray-200 bg-white p-5 shadow-sm sm:p-8">
+        <h1 class="mb-6 text-2xl font-bold text-gray-900">Create Course</h1>
 
-    <form action="{{ route('courses.store') }}" method="POST">
+    <form action="{{ route('courses.store') }}" method="POST" class="space-y-5">
         @csrf
 
-        <div class="form-group">
-            <label for="name">Name</label>
+        <div>
+            <label for="name" class="mb-1 block text-sm font-medium text-gray-700">Name</label>
             <input type="text" id="name" name="name"
-                   value="{{ old('name') }}" required>
+                   value="{{ old('name') }}" required
+                   class="block w-full rounded-md border border-gray-300 bg-white px-3 py-2 text-sm focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20">
             @error('name')
-                <p class="error">{{ $message }}</p>
+                <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
             @enderror
         </div>
 
-        <div class="form-group">
-            <label for="description">Description</label>
-            <textarea id="description" name="description">{{ old('description') }}</textarea>
+        <div>
+            <label for="description" class="mb-1 block text-sm font-medium text-gray-700">Description</label>
+            <textarea id="description" name="description"
+                      class="block w-full rounded-md border border-gray-300 bg-white px-3 py-2 text-sm focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20">{{ old('description') }}</textarea>
             @error('description')
-                <p class="error">{{ $message }}</p>
+                <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
             @enderror
         </div>
 
-        <div class="form-group">
-            <label for="duration">Duration (weeks)</label>
+        <div>
+            <label for="duration" class="mb-1 block text-sm font-medium text-gray-700">Duration (weeks)</label>
             <input type="number" id="duration" name="duration"
-                   min="1" value="{{ old('duration') }}" required>
+                   min="1" value="{{ old('duration') }}" required
+                   class="block w-full rounded-md border border-gray-300 bg-white px-3 py-2 text-sm focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20">
             @error('duration')
-                <p class="error">{{ $message }}</p>
+                <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
             @enderror
         </div>
 
-        <div class="form-group">
-            <label for="fee">Fee</label>
+        <div>
+            <label for="fee" class="mb-1 block text-sm font-medium text-gray-700">Fee</label>
             <input type="number" id="fee" name="fee"
-                   step="0.01" min="0" value="{{ old('fee') }}" required>
+                   step="0.01" min="0" value="{{ old('fee') }}" required
+                   class="block w-full rounded-md border border-gray-300 bg-white px-3 py-2 text-sm focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20">
             @error('fee')
-                <p class="error">{{ $message }}</p>
+                <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
             @enderror
         </div>
 
-        <div class="form-group">
-            <label for="difficulty">Difficulty</label>
-            <select id="difficulty" name="difficulty" required>
+        <div>
+            <label for="difficulty" class="mb-1 block text-sm font-medium text-gray-700">Difficulty</label>
+            <select id="difficulty" name="difficulty" required
+                    class="block w-full rounded-md border border-gray-300 bg-white px-3 py-2 text-sm focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20">
                 <option value="">-- Select --</option>
                 @foreach(['Easy', 'Medium', 'Hard'] as $level)
                     <option value="{{ $level }}"
@@ -53,28 +59,32 @@
                 @endforeach
             </select>
             @error('difficulty')
-                <p class="error">{{ $message }}</p>
+                <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
             @enderror
         </div>
 
-        <div class="form-group">
+        <div>
             <input type="hidden" name="is_active" value="0">
 
-            <label>
+            <label class="inline-flex items-center gap-2 text-sm font-medium text-gray-700">
                 <input type="checkbox" name="is_active" value="1"
-                       @checked(old('is_active', true))>
+                       @checked(old('is_active', true))
+                       class="rounded border-gray-300 text-blue-600 focus:ring-blue-500">
                 Active
             </label>
         </div>
 
-        <button type="submit" class="btn">
-            Create Course
-        </button>
+        <div class="flex flex-col gap-3 pt-2 sm:flex-row">
+            <button type="submit" class="inline-flex w-full items-center justify-center rounded-md bg-blue-600 px-4 py-2 text-sm font-medium text-white transition hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 sm:w-auto">
+                Create Course
+            </button>
 
-        <a href="{{ route('courses.index') }}">
-            Cancel
-        </a>
+            <a href="{{ route('courses.index') }}" class="inline-flex w-full items-center justify-center rounded-md border border-gray-300 bg-white px-4 py-2 text-sm font-medium text-gray-700 transition hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 sm:w-auto">
+                Cancel
+            </a>
+        </div>
 
     </form>
+    </section>
 
 </x-layout>
